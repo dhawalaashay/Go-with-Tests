@@ -3,17 +3,39 @@ package main
 
 import "fmt"
 
-// declared a const here
-const greeting = "Hello "
+// consts declared here
+const(
+	greeting = "Hello "
+	spanish = "Spanish"
+	french = "French"
+	spanishGreeting = "Hola "
+	frenchGreeting  = "Bonjour "	
+)
 
 // Hello Function returns a string
-func Hello(name string) string {
+func Hello(name, language string) string {
 	if name == "" {
 		name = "World"
 	}
-	return greeting +  name
+
+	return getPrefix(language) +  name
 }
+
+// this function has a named return -> creates a variable called prefix in the function,
+// a zero value is assigned to it, return prefix is not required
+func getPrefix(language string) (prefix string) {
+	switch language {
+		case spanish:
+			prefix = spanishGreeting
+		case french:
+			prefix = frenchGreeting
+		default:
+			prefix = greeting
+	}
+	return
+}
+
 func main() {
 
-	fmt.Println(Hello("World")) // prints to stdout
+	fmt.Println(Hello("World", "English")) // prints to stdout
 }
